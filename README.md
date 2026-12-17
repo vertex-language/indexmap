@@ -4,16 +4,16 @@ Insertion-order-preserving hash collections (`IndexMap<K, V>` and `IndexSet<T>`)
 
 ## Installation
 
-Add `indexmap` to your `vs.mod`:
-
-```text
-require indexmap git https://github.com/vertex-language/indexmap
+```bash
+vertex add indexmap
 ```
 
-Or with the CLI:
+Or add `indexmap` to your `vs.mod`:
 
-```bash
-vertex add indexmap --git https://github.com/vertex-language/indexmap
+```pkl
+deps {
+    indexmap = "*"
+}
 ```
 
 ## Examples
