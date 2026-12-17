@@ -1,26 +1,28 @@
 # indexmap
 
-Insertion-order-preserving hash collections (`IndexMap<K, V>` and `IndexSet<T>`) for Vertex. Provides O(1) average-case lookups, predictable iteration in insertion order, and positional access by integer index.
+Insertion-order-preserving hash collections (`IndexMap<K, V>` and `IndexSet<T>`) for [Vertex](https://github.com/vertex-language/vertex), with O(1) average-case lookups and positional access by integer index.
 
 ## Installation
+
+Install [Vertex](https://github.com/vertex-language/vertex) if you haven't yet:
+
+```bash
+# Linux and macOS
+curl -fsSL https://vertex-language.github.io/install.sh | sh
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://vertex-language.github.io/install.ps1 | iex
+```
+
+Then add `indexmap` to your module:
 
 ```bash
 vertex add indexmap
 ```
 
-Or add `indexmap` to your `vs.mod`:
-
-```pkl
-deps {
-    indexmap = "*"
-}
-```
-
-## Examples
-
-### Insertion-Ordered Maps and Positional Lookup
-
-Updating an existing key keeps its original position; `getIndex`, `first`, and `last` access entries directly by index:
+## Usage
 
 ```vertex
 import { IndexMap } from "indexmap"
@@ -44,9 +46,17 @@ func main() {
 }
 ```
 
+Or add `indexmap` manually in `vs.mod`:
+
+```pkl
+deps {
+    indexmap = "*"
+}
+```
+
 ### Removal Modes and Sorting
 
-Choose `swapRemove` for O(1) removal (swapping the last element into the gap) or `shiftRemove` to preserve the relative order of all remaining entries:
+Use `swapRemove` for O(1) removal (swapping the last entry into the gap) or `shiftRemove` to preserve the order of all remaining entries:
 
 ```vertex
 import { IndexMap } from "indexmap"
@@ -57,20 +67,18 @@ func main() {
     scores.insert("alice".toString(), 10)
     scores.insert("bob".toString(), 20)
 
-    // Remove while keeping remaining insertion order intact.
     let _ = scores.shiftRemove("alice")
-
-    // Sort entries in place by key.
     scores.sortKeys()
+
     for (name, score) in scores.iter() {
         println("{name} = {score}")
     }
 }
 ```
 
-### Insertion-Ordered Sets (`IndexSet`)
+### Insertion-Ordered Sets
 
-`IndexSet<T>` deduplicates values while keeping the order in which each value was first inserted:
+`IndexSet<T>` deduplicates values while preserving the order in which each value was first inserted:
 
 ```vertex
 import { IndexSet } from "indexmap"
@@ -79,7 +87,7 @@ func main() {
     var tags: IndexSet<string> = IndexSet.new()
     tags.insert("ml".toString())
     tags.insert("vertex".toString())
-    tags.insert("ml".toString()) // already present, ignored
+    tags.insert("ml".toString())
 
     assertEq(tags.len(), 2)
     assert(tags.contains("vertex"))
@@ -87,6 +95,12 @@ func main() {
         println("{tag}")
     }
 }
+```
+
+## Testing
+
+```bash
+vertex test
 ```
 
 ## License
