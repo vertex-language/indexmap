@@ -40,11 +40,11 @@ implement<T: Eq + Hash> PartialEq for IndexSet<T> {
 implement<T: Eq + Hash> Eq for IndexSet<T> {}
 
 implement<T: fmt.Debug> fmt.Debug for IndexSet<T> {
-    func fmt(&self, f: &mut fmt.Formatter) -> fmt.Result {
+    func fmt(&self, f: &mut fmt.Formatter) raises fmt.Error {
         var s = f.debugSet()
         for v in self.iter() {
             s.entry(v)
         }
-        s.finish()
+        s.finish()?
     }
 }

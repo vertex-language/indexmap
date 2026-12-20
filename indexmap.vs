@@ -601,12 +601,12 @@ implement<K: Hash, V: Hash> Hash for IndexMap<K, V> {
 }
 
 implement<K: fmt.Debug, V: fmt.Debug> fmt.Debug for IndexMap<K, V> {
-    func fmt(&self, f: &mut fmt.Formatter) -> fmt.Result {
+    func fmt(&self, f: &mut fmt.Formatter) raises fmt.Error {
         var m = f.debugMap()
         for (k, v) in self.iter() {
             m.entry(k, v)
         }
-        m.finish()
+        m.finish()?
     }
 }
 
